@@ -3,34 +3,20 @@ import './App.css';
 
 function App() {
 
-  // const[brand, setBrand] = useState("Ferrari");
-  // const[model, setModel] = useState("Roma");
-  // const[year, setYear] = useState("2023");
-  // const[color, setColor] = useState("Red");
-
-
-  const [car, setCar] = useState({
-    brand: "Ferrari",
-    model: "Roma",
-    year: "2023",
-    color: "Red",
-  });
-
-
-  const setDetails = () =>{
-    // setCar({color: "Blue"}); //This is replace all 4 obj with a single blue i.e other objects will disappear
-    
-    setCar((prev) => {
-      return {...prev, color: "Blue"}
-    })
+  const[count, setCount] = useState(0);
+ 
+  const increaseCount = () =>{
+    setCount(prev => {return prev + 1});
+    setCount(prev => {return prev + 1;});
+    setCount(prev => {return prev + 1;});
+    setCount(prev => {return prev + 1;}); 
   }
+  
   return (
     <div className="App">
-      <h1>My {car.brand}</h1>
+      <h1>Count: {count}</h1>
 
-      <p>It is a {car.color} {car.model} from {car.year}</p>
-
-      <button onClick={setDetails}>Blue</button>
+      <button onClick={increaseCount}>Increase By 4</button>
     </div>
   );
 }
